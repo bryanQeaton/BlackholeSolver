@@ -28,14 +28,14 @@ struct Position {
     int val=1;
     void makeMove(const int n) {
         board[n]=val;
+        turn=!turn;
         val+=turn;
         occ[n]=turn;
-        turn=!turn;
     }
     void unmakeMove(const int n) {
-        turn=!turn;
         occ[n]=turn;
         val-=turn;
+        turn=!turn;
         board[n]=0;
     }
     [[nodiscard]] bool isTerminal() const {

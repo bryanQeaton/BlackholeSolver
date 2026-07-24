@@ -5,7 +5,6 @@
 
 inline int search(Position &pos,int alph,const int beta, const int depth) {
     if (pos.isTerminal()) {
-        std::cout<<pos<<"\n";
         const int res=pos.winner();
         return pos.turn?res:-res;
     }
@@ -19,7 +18,7 @@ inline int search(Position &pos,int alph,const int beta, const int depth) {
         value=std::max(value,-search(pos,-beta,-alph,depth-1));
         pos.unmakeMove(m);
         alph=std::max(alph,value);
-        if (alph>=beta){break;}
+        if (value>=beta){break;}
     }
     return value;
 }

@@ -8,6 +8,11 @@
 
 int main() {
     auto pos=Position();
+
+
+    std::cout<<pos;
+
+
     std::cout<<search(pos,-2,2,15);
 
 
